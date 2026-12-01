@@ -152,7 +152,8 @@
     (define-key flyspell-mode-map (kbd key) nil))
   :hook ((prog-mode . flyspell-prog-mode)
          (yaml-mode . flyspell-prog-mode)
-         (org-mode . flyspell-mode)))
+         (org-mode . flyspell-mode)
+         (gfm-mode . flyspell-mode)))
 
 (use-package go-ts-mode
   :defer t
