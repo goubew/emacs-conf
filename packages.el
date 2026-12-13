@@ -381,6 +381,7 @@
   :config
   ;; prevent olivetti from enabling visual-line-mode automatically
   (remove-hook 'olivetti-mode-on-hook 'visual-line-mode)
+  (remove-hook 'olivetti-mode-off-hook 'visual-line-mode)
   (defun my-olivetti-window-hook ()
     "Enable olivetti based on mode and window configuration"
     (walk-windows

@@ -499,7 +499,7 @@
      (window-divider-first-pixel (:foreground bg3))
 
      ;; completions
-     (completions-common-part (:foreground fgblue))
+     (completions-common-part (:background bgyellow))
 
      ;; markdown
      (markdown-pre-face (:inherit 'shadow))

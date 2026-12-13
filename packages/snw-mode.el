@@ -23,6 +23,7 @@
 
 (require 'transient)
 (require 'org)
+(require 'diff-mode)
 
 ;; create the list for font-lock.
 ;; each category of keyword is given a particular face
@@ -69,10 +70,10 @@
               snw--comment-re))
 
 (setq snw-font-lock-keywords
-      (list (cons snw--inc-txn-re 'font-lock-doc-face)
-            (cons snw--exp-txn-re 'font-lock-keyword-face)
-            (cons snw--qual-ice-re 'font-lock-type-face)
-            (cons snw--unqual-ice-re 'font-lock-type-face)))
+  `((,snw--inc-txn-re . 'diff-added)
+    (,snw--exp-txn-re . 'diff-removed)
+    (,snw--qual-ice-re . 'diff-changed)
+    (,snw--unqual-ice-re . 'diff-changed)))
 
 (defvar-keymap snw-mode-map
   :doc "Keymap for snw mode"
