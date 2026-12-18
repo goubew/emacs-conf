@@ -167,24 +167,6 @@
          :map eat-semi-char-mode-map
          ("C-u" . eat-self-input)))
 
-;; Make sure models are pre-pulled in ollama
-(use-package ellama
-  :ensure t
-  :bind ("C-c ?" . ellama-transient-main-menu)
-  :init
-  (require 'llm-ollama)
-  (setopt ellama-provider
-          (make-llm-ollama
-           :chat-model "mistral-nemo:12B"
-           :embedding-model "nomic-embed-text"))
-  (setopt ellama-coding-provider
-          (make-llm-ollama
-           :chat-model "qwen2.5-coder:14b"
-           :embedding-model "nomic-embed-text"))
-  (setopt ellama-naming-scheme 'ellama-generate-name-by-words)
-  :config
-  (add-hook 'org-ctrl-c-ctrl-c-hook #'ellama-chat-send-last-message))
-
 (use-package embark
   :ensure t
   :init
