@@ -382,17 +382,7 @@
   ;; prevent olivetti from enabling visual-line-mode automatically
   (remove-hook 'olivetti-mode-on-hook 'visual-line-mode)
   (remove-hook 'olivetti-mode-off-hook 'visual-line-mode)
-  (defun my-olivetti-window-hook ()
-    "Enable olivetti based on mode and window configuration"
-    (walk-windows
-     (lambda (window)
-       (with-selected-window window
-         (if (and (derived-mode-p 'text-mode 'prog-mode
-                                  'conf-mode 'helpful-mode)
-                  (one-window-p t))
-             (olivetti-mode 1)
-           (olivetti-mode -1))))))
-  (add-hook 'window-configuration-change-hook 'my-olivetti-window-hook))
+  :bind ("C-C o" . olivetti-mode))
 
 (use-package orderless
   :ensure t
