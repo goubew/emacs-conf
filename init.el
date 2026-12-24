@@ -44,6 +44,10 @@
   :defer t
   :hook (prog-mode . electric-pair-local-mode))
 
+(use-package electric
+  :defer t
+  :hook ((prog-mode yaml-mode) . electric-indent-local-mode))
+
 (use-package emacs
   :init
   (setq
@@ -185,13 +189,16 @@
    org-indent-mode-turns-on-hiding-stars nil
    org-outline-path-complete-in-steps nil
    org-startup-indented t
-   org-src-window-setup t)
+   org-src-window-setup t
+   org-export-with-section-numbers nil
+   org-export-with-toc nil
+   org-export-with-author nil)
   :config
   (load-file (concat user-emacs-directory "funs/org-funs.el"))
+  (add-to-list 'org-latex-packages-alist '("margin=0.5in" "geometry" nil))
+  (add-to-list 'org-latex-packages-alist '("" "nopageno" nil))
   (define-key org-mode-map (kbd "C-j") nil)
-  (add-hook 'org-mode-hook (lambda ()
-                             (electric-indent-mode -1)
-                             (visual-line-mode 1))))
+  (add-hook 'org-mode-hook (lambda () (visual-line-mode 1))))
 
 (use-package ox-ascii
   :defer t
