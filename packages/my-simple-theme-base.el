@@ -25,7 +25,7 @@
      (minibuffer-prompt   (:foreground fg0))
      (mode-line           (:inherit 'cursor))
      (mode-line-inactive  (:background bg1))
-     (region              (:background bggreen))
+     (region              (:background bgyellow))
      (secondary-selection (:background bg1))
      (shadow              (:foreground fg0))
 
@@ -47,10 +47,10 @@
      (confusingly-reordered           (:inherit 'warning))
      (edmacro-label                   (:foreground fg))
      (elisp-shorthand-font-lock-face  (:foreground fg))
-     (error                           (:background bgred))
+     (error                           (:underline (:color fgred)))
      (separator-line                  (:height 0.1 :background bg1))
      (success                         (:inherit 'default))
-     (warning                         (:background bgyellow))
+     (warning                         (:underline (:color fgyellow)))
      (tool-bar                        (:inherit 'tab-bar))
      (tooltip                         (:inherit 'hl-line))
      (trailing-whitespace             (:inherit 'error))
@@ -110,9 +110,9 @@
      (consult-narrow-indicator (:foreground fg1))
 
      ;; completion-preview
-     (completion-preview (:foreground fgyellow))
+     (completion-preview (:foreground fggreen))
      (completion-preview-common (:inherit 'completion-preview))
-     (completion-preview-exact (:inherit 'completion-preview :underline (:color fgyellow)))
+     (completion-preview-exact (:inherit 'completion-preview :underline (:color fggreen)))
 
      ;; custom
      (custom-button

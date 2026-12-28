@@ -25,7 +25,7 @@
 
 (use-package eglot
   :init
-  (setq eldoc-echo-area-use-multiline-p nil)
+  (setq eldoc-echo-area-use-multiline-p 5)
   :commands 'eglot
   :bind (("C-c l e" . eglot)
          ("C-c l a" . eglot-code-actions)
@@ -145,7 +145,7 @@
 
 (use-package flymake
   :init
-  (setq flymake-show-diagnostics-at-end-of-line t)
+  (setq flymake-show-diagnostics-at-end-of-line nil)
   :bind (("C-c e n" . flymake-goto-next-error)
          ("C-c e p" . flymake-goto-prev-error)))
 

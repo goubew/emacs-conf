@@ -364,7 +364,8 @@
   ;; prevent olivetti from enabling visual-line-mode automatically
   (remove-hook 'olivetti-mode-on-hook 'visual-line-mode)
   (remove-hook 'olivetti-mode-off-hook 'visual-line-mode)
-  :bind ("C-C o" . olivetti-mode))
+  :bind ("C-c o" . olivetti-mode)
+  :hook ((text-mode prog-mode) . olivetti-mode))
 
 (use-package orderless
   :ensure t
