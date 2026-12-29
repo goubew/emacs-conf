@@ -26,9 +26,11 @@
 
 (use-package avy
   :ensure t
+  :after evil
   :init
   (setq avy-single-candidate-jump nil)
-  :bind ("C-j" . avy-goto-char-timer))
+  (load-file (concat user-emacs-directory "funs/avy-funs.el"))
+  :bind ("C-j" . my-jump-dwim))
 
 (use-package cape
   :ensure t

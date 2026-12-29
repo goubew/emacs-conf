@@ -24,7 +24,7 @@
      (margin              (:background bg1))
      (minibuffer-prompt   (:foreground fg0))
      (mode-line           (:inherit 'cursor))
-     (mode-line-inactive  (:background bg1))
+     (mode-line-inactive  (:background bg2))
      (region              (:background bgyellow))
      (secondary-selection (:background bg1))
      (shadow              (:foreground fg0))
@@ -485,7 +485,7 @@
 
      ;; eglot
      (eglot-inlay-hint-face       (:foreground fg0 :background bg1 :height 0.8))
-     (eglot-highlight-symbol-face (:underline t))
+     (eglot-highlight-symbol-face (:underline (:color fgblue)))
      (eglot-mode-line nil)
 
      ;; sh-mode

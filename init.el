@@ -4,7 +4,9 @@
   :config
   (load-file (concat user-emacs-directory "funs/c-funs.el"))
   (c-set-offset 'case-label '+)
-  :bind (:map c-ts-mode-map
+  :bind (:map c-mode-map
+              ("C-c m o" . my-swap-h-c-file)
+         :map c-ts-mode-map
               ("C-c m o" . my-swap-h-c-file)))
 
 (use-package completion-preview
@@ -26,6 +28,12 @@
 (use-package eglot
   :init
   (setq eldoc-echo-area-use-multiline-p 5)
+  :config
+  (add-to-list 'eglot-ignored-server-capabilities
+               :documentOnTypeFormattingProvider)
+  (add-to-list 'eglot-ignored-server-capabilities :inlayHintProvider)
+  (load-file (concat user-emacs-directory "funs/eglot-funs.el"))
+  (add-hook 'eglot-managed-mode-hook #'my-eglot-capf-setup)
   :commands 'eglot
   :bind (("C-c l e" . eglot)
          ("C-c l a" . eglot-code-actions)
@@ -81,6 +89,8 @@
    use-short-answers t
    vc-follow-symlinks t
    visible-cursor nil
+   window-divider-default-right-width 1
+   window-divider-default-bottom-width 1
    x-underline-at-descent-line t)
 
   (setq-default
@@ -121,6 +131,7 @@
   (menu-bar-mode -1)
   (recentf-mode 1)
   (save-place-mode 1)
+  (window-divider-mode 1)
 
   (add-to-list 'same-window-buffer-names "*compilation*")
   (load-file (concat user-emacs-directory "funs/emacs-funs.el"))
