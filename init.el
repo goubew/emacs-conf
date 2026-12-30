@@ -9,6 +9,11 @@
          :map c-ts-mode-map
               ("C-c m o" . my-swap-h-c-file)))
 
+(use-package conf-mode
+  :defer t
+  :config
+  (define-key conf-mode-map (kbd "C-c SPC") nil))
+
 (use-package completion-preview
   :hook ((prog-mode text-mode) . completion-preview-mode)
   :bind (:map completion-preview-active-mode-map
